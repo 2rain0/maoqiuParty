@@ -1,8 +1,15 @@
-毛球派对 Android 公网下载地址（有效期至 2026-12-11）：
+毛球派对 在线试玩地址：
 
-https://temp.sh/TlirW/FluffParty-Android.apk
+https://2rain0.github.io/maoqiuParty/
 
-打开页面后点击 “Click here to download” 下载 APK。
+浏览器直接打开就能玩，不需要安装任何环境，手机横屏体验最佳。
 
-全角色账号：1457978987
+全角色测试账号：1457978987
 密码：523917
+
+----------------------------------------
+Android APK 说明：
+
+此前的临时下载链接（temp.sh）已于 2026-12-11 过期失效。
+需要 APK 时，请在本地运行 apps/platforms/android/build.ps1 自行构建，
+或直接使用上面的网页版在线游玩。
