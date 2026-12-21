@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+artifacts/
+*.log
+android-sdk/
+dist/
+apps/platforms/android/assets/
+apps/platforms/android/build/

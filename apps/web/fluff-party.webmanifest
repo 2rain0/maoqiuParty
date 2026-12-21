@@ -1,0 +1,18 @@
+{
+  "name": "毛球派对：绒绒冲冲冲",
+  "short_name": "毛球派对",
+  "description": "左右跳跃、躲开地刺和激光，与最多三位好友一起冲刺！",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#fff6ed",
+  "theme_color": "#ff7b8b",
+  "icons": [
+    {
+      "src": "/fluff-party-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

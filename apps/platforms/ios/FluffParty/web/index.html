@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ff7b8b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="description"
+      content="毛球派对：绒绒冲冲冲，一款适合手机和电脑游玩的可爱 2D 闯关游戏。"
+    />
+    <title>毛球派对：绒绒冲冲冲</title>
+    <link rel="manifest" href="fluff-party.webmanifest" />
+    <link rel="icon" href="fluff-party-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="fluff-party.css?v=12" />
+  </head>
+  <body>
+    <main id="app">
+      <canvas
+        id="gameCanvas"
+        width="1280"
+        height="720"
+        aria-label="毛球派对游戏画面"
+      ></canvas>
+      <div class="world-vignette" aria-hidden="true"></div>
+      <div class="paper-noise" aria-hidden="true"></div>
+
+      <section id="loginScreen" class="screen login-screen hidden" aria-labelledby="loginTitle">
+        <div class="login-brand">
+          <img src="fluff-party-icon.svg" alt="" />
+          <div>
+            <strong>毛球派对</strong>
+            <small>绒绒冲冲冲</small>
+          </div>
+        </div>
+        <div class="login-layout">
+          <div class="login-story">
+            <span class="login-kicker">WELCOME TO THE FLUFF PARTY</span>
+            <h1 id="loginTitle">欢迎来到<br /><em>毛球派对！</em></h1>
+            <div class="login-friends" aria-hidden="true">
+              <span class="login-friend friend-mint">✿</span>
+              <span class="login-friend friend-peach">●</span>
+              <span class="login-friend friend-grape">✦</span>
+              <span class="login-friend friend-star">★</span>
+            </div>
+          </div>
+
+          <div class="login-card">
+            <div class="login-card-heading">
+              <span>PLAYER PASS</span>
+              <strong>毛球通行证</strong>
+            </div>
+            <div class="auth-tabs" role="tablist" aria-label="账号操作">
+              <button id="loginTab" class="active" type="button" role="tab" aria-selected="true">
+                登录
+              </button>
+              <button id="registerTab" type="button" role="tab" aria-selected="false">
+                创建账号
+              </button>
+            </div>
+            <form id="authForm" novalidate>
+              <label class="field-label" for="loginAccount">账号</label>
+              <input
+                id="loginAccount"
+                class="text-field"
+                type="text"
+                maxlength="20"
+                autocomplete="username"
+                placeholder="输入你的账号"
+              />
+              <label class="field-label" for="loginPassword">密码</label>
+              <input
+                id="loginPassword"
+                class="text-field"
+                type="password"
+                maxlength="32"
+                autocomplete="current-password"
+                placeholder="输入密码"
+              />
+              <div id="confirmPasswordField" class="hidden">
+                <label class="field-label" for="confirmPassword">确认密码</label>
+                <input
+                  id="confirmPassword"
+                  class="text-field"
+                  type="password"
+                  maxlength="32"
+                  autocomplete="new-password"
+                  placeholder="再输入一次密码"
+                />
+              </div>
+              <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
+              <button id="authSubmitButton" class="pill-button full coral auth-submit" type="submit">
+                进入派对
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="homeScreen" class="screen home-screen">
+        <header class="top-bar">
+          <button class="brand-chip" id="homeBrand" type="button" aria-label="返回首页">
+            <img src="fluff-party-icon.svg" alt="" />
+            <span>
+              <strong>毛球派对</strong>
+              <small>绒绒冲冲冲</small>
+            </span>
+          </button>
+          <div class="top-actions">
+            <button id="homeSettingsButton" class="icon-button cartoon-settings-button" type="button" aria-label="打开设置">
+              <span class="settings-gear" aria-hidden="true">⚙</span>
+            </button>
+            <button id="homeSoundButton" class="icon-button" type="button" aria-label="开关声音">
+              <span aria-hidden="true">♪</span>
+            </button>
+            <div class="coin-pill" aria-label="铂金币余额">
+              <span class="coin-icon" aria-hidden="true">P</span>
+              <strong id="homeCoinCount">0</strong>
+            </div>
+          </div>
+        </header>
+
+        <div class="home-layout">
+          <div class="hero-copy">
+            <div class="hero-character">
+              <div class="character-nameplate">
+                <span id="homeCharacterEmoji" aria-hidden="true">●</span>
+                <div>
+                  <small>当前伙伴</small>
+                  <strong id="homeCharacterName">糯米团</strong>
+                </div>
+                <span id="homeCharacterSkill" class="skill-tag">稳稳出发</span>
+              </div>
+              <button id="heroWardrobeButton" class="text-button" type="button">
+                换个毛球 <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="home-actions">
+            <button id="startButton" class="menu-card primary-card" type="button">
+              <span class="menu-icon play-icon" aria-hidden="true"></span>
+              <span>
+                <small>第 <b id="levelNumber">1</b> 关</small>
+                <strong>开始闯关</strong>
+              </span>
+              <i aria-hidden="true">→</i>
+            </button>
+            <button id="onlineButton" class="menu-card online-card" type="button">
+              <span class="menu-icon" aria-hidden="true">
+                <span class="friend-dot"></span>
+                <span class="friend-dot"></span>
+                <span class="friend-dot"></span>
+              </span>
+              <span>
+                <small>最多三人</small>
+                <strong>在线派对</strong>
+              </span>
+              <i aria-hidden="true">→</i>
+            </button>
+            <button id="wardrobeButton" class="menu-card wardrobe-card" type="button">
+              <span class="menu-icon hanger-icon" aria-hidden="true"></span>
+              <span>
+                <small>解锁新伙伴</small>
+                <strong>毛球衣橱</strong>
+              </span>
+              <i aria-hidden="true">→</i>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <section
+        id="settingsScreen"
+        class="screen panel-screen hidden"
+        aria-labelledby="settingsTitle"
+      >
+        <header class="panel-header">
+          <button id="closeSettingsButton" class="back-button" type="button" aria-label="返回">
+            <span aria-hidden="true">←</span>
+          </button>
+          <div>
+            <span class="section-kicker">GAME SETTINGS</span>
+            <h2 id="settingsTitle">操作与画面</h2>
+          </div>
+          <div class="account-chip">
+            <span class="account-dot" aria-hidden="true">毛</span>
+            <div>
+              <small>当前账号</small>
+              <b id="settingsAccountName">未登录</b>
+            </div>
+            <button id="logoutButton" class="mini-pill" type="button">退出</button>
+          </div>
+        </header>
+
+        <div class="settings-layout">
+          <section class="settings-card control-settings-card" aria-labelledby="controlSettingsTitle">
+            <div class="settings-card-heading">
+              <div>
+                <span class="section-kicker">TOUCH LAYOUT</span>
+                <h3 id="controlSettingsTitle">按键位置</h3>
+              </div>
+              <span class="setting-badge">拖动调整</span>
+            </div>
+            <div id="controlLayoutPreview" class="control-layout-preview">
+              <span class="preview-sun" aria-hidden="true"></span>
+              <span class="preview-hill preview-hill-back" aria-hidden="true"></span>
+              <span class="preview-hill preview-hill-front" aria-hidden="true"></span>
+              <span class="preview-fluff" aria-hidden="true"></span>
+              <div
+                class="layout-group layout-group-move"
+                data-layout-group="move"
+                tabindex="0"
+                aria-label="移动按键组，可拖动或使用方向键调整"
+              >
+                <span class="layout-key">←</span>
+                <span class="layout-key">→</span>
+              </div>
+              <div
+                class="layout-group layout-group-action"
+                data-layout-group="action"
+                tabindex="0"
+                aria-label="动作按键组，可拖动或使用方向键调整"
+              >
+                <span class="layout-key layout-key-small">⌄</span>
+                <span class="layout-key layout-key-jump">↑</span>
+                <span class="layout-key layout-key-small">✦</span>
+              </div>
+              <span class="preview-help">拖动按键组</span>
+            </div>
+            <div class="layout-options">
+              <button id="resetLayoutButton" class="mini-pill" type="button">恢复标准位置</button>
+              <button id="swapLayoutButton" class="mini-pill" type="button">左右互换</button>
+              <span>方向键可微调</span>
+            </div>
+          </section>
+
+          <div class="settings-side">
+            <section class="settings-card" aria-labelledby="qualitySettingsTitle">
+              <div class="settings-card-heading">
+                <div>
+                  <span class="section-kicker">GRAPHICS</span>
+                  <h3 id="qualitySettingsTitle">画质</h3>
+                </div>
+              </div>
+              <div class="segmented-control" role="group" aria-label="画质设置">
+                <button type="button" data-quality="low">
+                  <b>低</b><small>省电</small>
+                </button>
+                <button type="button" data-quality="medium">
+                  <b>中</b><small>均衡</small>
+                </button>
+                <button type="button" data-quality="high">
+                  <b>高</b><small>细腻</small>
+                </button>
+              </div>
+              <p class="setting-hint">低画质会降低渲染分辨率和粒子数量，适合较旧手机。</p>
+            </section>
+
+            <section class="settings-card" aria-labelledby="fpsSettingsTitle">
+              <div class="settings-card-heading">
+                <div>
+                  <span class="section-kicker">FRAME RATE</span>
+                  <h3 id="fpsSettingsTitle">帧率上限</h3>
+                </div>
+                <span id="fpsCurrentBadge" class="setting-badge">60 FPS</span>
+              </div>
+              <div class="segmented-control" role="group" aria-label="帧率设置">
+                <button type="button" data-fps="30">
+                  <b>30</b><small>省电</small>
+                </button>
+                <button type="button" data-fps="60">
+                  <b>60</b><small>标准</small>
+                </button>
+                <button type="button" data-fps="90">
+                  <b>90</b><small>高刷</small>
+                </button>
+              </div>
+              <p class="setting-hint">90 FPS 需要设备屏幕支持高刷新率，实际帧率也受画质影响。</p>
+            </section>
+
+            <button id="settingsDoneButton" class="pill-button full coral" type="button">保存并返回</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="wardrobeScreen" class="screen panel-screen hidden" aria-labelledby="wardrobeTitle">
+        <header class="panel-header">
+          <button class="back-button" data-back="home" type="button" aria-label="返回">
+            <span aria-hidden="true">←</span>
+          </button>
+          <div>
+            <span class="section-kicker">FLUFF CLOSET</span>
+            <h2 id="wardrobeTitle">毛球衣橱</h2>
+          </div>
+          <div class="coin-pill large" aria-label="铂金币余额">
+            <span class="coin-icon" aria-hidden="true">P</span>
+            <strong id="wardrobeCoinCount">0</strong>
+          </div>
+        </header>
+        <div class="wardrobe-layout">
+          <div id="characterGrid" class="character-grid"></div>
+          <aside class="character-detail">
+            <span class="section-kicker">伙伴档案</span>
+            <h3 id="detailCharacterName">糯米团</h3>
+            <p id="detailCharacterDescription">
+              最可靠的毛球新手，软乎乎但从不掉队。
+            </p>
+            <div class="detail-skill">
+              <span id="detailSkillIcon" class="skill-bubble" aria-hidden="true">✦</span>
+              <div>
+                <small>专属能力</small>
+                <strong id="detailSkillName">稳稳出发</strong>
+                <p id="detailSkillDescription">没有特殊技能，适合熟悉基础操作。</p>
+              </div>
+            </div>
+            <button id="characterActionButton" class="pill-button full" type="button">
+              使用这个伙伴
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <section id="onlineScreen" class="screen panel-screen hidden" aria-labelledby="onlineTitle">
+        <header class="panel-header">
+          <button class="back-button" data-back="home" type="button" aria-label="返回">
+            <span aria-hidden="true">←</span>
+          </button>
+          <div>
+            <span class="section-kicker">PARTY ONLINE</span>
+            <h2 id="onlineTitle">在线派对</h2>
+          </div>
+          <div id="connectionBadge" class="connection-badge offline">
+            <span></span>
+            <b>未连接</b>
+          </div>
+        </header>
+
+        <div id="onlineJoinPanel" class="online-layout">
+          <div class="online-form-card">
+            <div class="mini-mascots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <h3>今晚谁来派对？</h3>
+            <p>创建房间并告诉好友 5 位房间码，最多三位毛球一起冲线。</p>
+            <label class="field-label" for="playerNameInput">你的昵称</label>
+            <input
+              id="playerNameInput"
+              class="text-field"
+              type="text"
+              maxlength="12"
+              placeholder="例如：软糖队长"
+              autocomplete="nickname"
+            />
+            <label class="field-label server-label" for="onlineServerInput">
+              联机服务器（安装版填写）
+            </label>
+            <input
+              id="onlineServerInput"
+              class="text-field server-field"
+              type="text"
+              maxlength="80"
+              placeholder="例如 ws://192.168.1.8:3000"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button id="createRoomButton" class="pill-button full coral" type="button">
+              创建派对房间
+            </button>
+            <div class="or-divider"><span>或者加入好友</span></div>
+            <div class="join-row">
+              <input
+                id="roomCodeInput"
+                class="text-field room-code-field"
+                type="text"
+                maxlength="5"
+                placeholder="房间码"
+                autocapitalize="characters"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button id="joinRoomButton" class="pill-button" type="button">加入</button>
+            </div>
+            <p class="form-note">
+              浏览器版自动使用当前服务器；Windows 安装版会自动启动联机服务，手机安装版填写这台 Windows 电脑的局域网地址即可三端互联。
+            </p>
+          </div>
+          <aside class="online-rules-card">
+            <span class="section-kicker">派对规则</span>
+            <ol>
+              <li><b>01</b><span>每位玩家独立闯关，躲避全部机关。</span></li>
+              <li><b>02</b><span>先到终点会获得更高的派对名次。</span></li>
+              <li><b>03</b><span>通关奖励会存入自己的毛球账户。</span></li>
+            </ol>
+            <div class="online-art" aria-hidden="true">
+              <span class="art-flag"></span>
+              <span class="art-fluff art-fluff-a"></span>
+              <span class="art-fluff art-fluff-b"></span>
+              <span class="art-fluff art-fluff-c"></span>
+            </div>
+          </aside>
+        </div>
+
+        <div id="lobbyPanel" class="lobby-panel hidden">
+          <div class="lobby-heading">
+            <div>
+              <span class="section-kicker">派对房间</span>
+              <button id="copyRoomButton" class="room-code-display" type="button">
+                <span id="lobbyRoomCode">-----</span>
+                <small>点击复制房间码</small>
+              </button>
+            </div>
+            <div class="lobby-status">
+              <span id="lobbyPlayerCount">1 / 3</span>
+              <small>毛球已到场</small>
+            </div>
+          </div>
+          <div id="lobbyPlayers" class="lobby-players"></div>
+          <div class="lobby-actions">
+            <button id="leaveRoomButton" class="pill-button ghost" type="button">离开房间</button>
+            <button id="readyButton" class="pill-button" type="button">准备好了</button>
+            <button id="hostStartButton" class="pill-button coral hidden" type="button">
+              开始派对
+            </button>
+          </div>
+          <p id="lobbyHint" class="lobby-hint">等待所有毛球准备完成</p>
+        </div>
+      </section>
+
+      <section id="gameHud" class="game-hud hidden" aria-label="游戏状态">
+        <div class="hud-left">
+          <button id="pauseButton" class="round-ui-button" type="button" aria-label="暂停游戏">
+            <span class="cartoon-pause-icon" aria-hidden="true"><i></i><i></i></span>
+          </button>
+          <div class="level-hud">
+            <small>关卡</small>
+            <strong id="hudLevelName">草莓草甸</strong>
+          </div>
+          <div id="heartsDisplay" class="hearts-display" aria-label="生命值"></div>
+        </div>
+        <div class="hud-center">
+          <div class="progress-track">
+            <span class="progress-start" aria-hidden="true"></span>
+            <div id="mainProgressFill" class="progress-fill"></div>
+            <span id="mainProgressFluff" class="progress-fluff" aria-hidden="true"></span>
+            <span class="progress-finish" aria-hidden="true"></span>
+          </div>
+          <span id="levelProgressText">0%</span>
+        </div>
+        <div class="hud-right">
+          <div id="raceRanking" class="race-ranking"></div>
+          <div class="coin-pill compact">
+            <span class="coin-icon" aria-hidden="true">P</span>
+            <strong id="gameCoinCount">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <div id="touchControls" class="touch-controls hidden" aria-label="触摸操作">
+        <div class="movement-controls">
+          <button class="touch-button move-button" data-control="left" type="button" aria-label="向左移动">
+            <span aria-hidden="true">←</span>
+          </button>
+          <button class="touch-button move-button" data-control="right" type="button" aria-label="向右移动">
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <div class="action-controls">
+          <button class="touch-button crouch-button" data-control="down" type="button" aria-label="下蹲">
+            <span class="button-symbol" aria-hidden="true">⌄</span>
+            <small>下蹲</small>
+          </button>
+          <button class="touch-button jump-button" data-control="jump" type="button" aria-label="跳跃">
+            <span class="button-symbol" aria-hidden="true">↑</span>
+            <small>跳跃</small>
+          </button>
+          <button id="skillButton" class="touch-button skill-button" data-control="skill" type="button" aria-label="使用技能">
+            <span id="skillButtonIcon" class="button-symbol" aria-hidden="true">✦</span>
+            <small id="skillButtonLabel">技能</small>
+            <i id="skillCooldownRing" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="countdownOverlay" class="countdown-overlay hidden" aria-live="assertive">
+        <span id="countdownText">3</span>
+        <small>准备出发！</small>
+      </div>
+
+      <section id="pausePanel" class="modal-backdrop hidden" aria-labelledby="pauseTitle">
+        <div class="modal-card small-modal">
+          <span class="section-kicker">TAKE A BREATH</span>
+          <h2 id="pauseTitle">先歇一小会儿</h2>
+          <p>毛球们会在原地等你。</p>
+          <div class="modal-actions vertical">
+            <button id="resumeButton" class="pill-button full coral" type="button">继续闯关</button>
+            <button id="pauseSettingsButton" class="pill-button full ghost" type="button">操作与画面设置</button>
+            <button id="restartLevelButton" class="pill-button full ghost" type="button">重新开始</button>
+            <button id="quitLevelButton" class="pill-button full text-only" type="button">退出关卡</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="resultPanel" class="modal-backdrop hidden" aria-labelledby="resultTitle">
+        <div class="modal-card result-modal">
+          <div id="resultRibbon" class="result-ribbon">LEVEL CLEAR</div>
+          <div class="result-stars" aria-hidden="true">
+            <span>★</span><span>★</span><span>★</span>
+          </div>
+          <h2 id="resultTitle">漂亮通关！</h2>
+          <p id="resultSubtitle">所有地刺都被你甩在身后啦。</p>
+          <div class="reward-row">
+            <span class="coin-icon big" aria-hidden="true">P</span>
+            <div>
+              <small>本关获得</small>
+              <strong>+<span id="resultCoinAmount">0</span> 铂金币</strong>
+            </div>
+          </div>
+          <div id="resultStats" class="result-stats"></div>
+          <div class="modal-actions">
+            <button id="retryButton" class="pill-button ghost" type="button">再玩一次</button>
+            <button id="nextLevelButton" class="pill-button coral" type="button">下一关 →</button>
+          </div>
+          <button id="resultHomeButton" class="text-button center" type="button">回到派对大厅</button>
+        </div>
+      </section>
+
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+      <div id="rotateHint" class="rotate-hint">
+        <img src="fluff-party-icon.svg" alt="" />
+        <strong>把手机横过来玩</strong>
+        <span>横向屏幕能装下更多快乐</span>
+      </div>
+      <div id="loadingScreen" class="loading-screen">
+        <img src="fluff-party-icon.svg" alt="" />
+        <span></span>
+        <small>正在召集毛球...</small>
+      </div>
+    </main>
+    <script src="fluff-party.js?v=12" defer></script>
+  </body>
+</html>

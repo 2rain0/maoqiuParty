@@ -1,0 +1,15 @@
+{
+  "name": "fluff-party-dash",
+  "version": "0.1.0",
+  "private": true,
+  "description": "毛球派对：绒绒冲冲冲 - 可离线游玩、最多三人联机的移动端 2D 闯关 Demo",
+  "main": "apps/server/server.js",
+  "scripts": {
+    "start": "node apps/server/server.js",
+    "dev": "node --watch apps/server/server.js",
+    "test": "node --test tests"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

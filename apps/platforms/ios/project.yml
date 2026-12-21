@@ -1,0 +1,30 @@
+name: FluffParty
+options:
+  bundleIdPrefix: com.fluffparty
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  FluffParty:
+    type: application
+    platform: iOS
+    sources:
+      - path: FluffParty
+        excludes:
+          - web
+      - path: FluffParty/web
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.fluffparty.dash
+        PRODUCT_NAME: 毛球派对
+        INFOPLIST_FILE: FluffParty/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+        GENERATE_INFOPLIST_FILE: NO
